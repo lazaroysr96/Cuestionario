@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cuestionario de Seguridad Informática</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body,
+    html {
+      background: #123;
+      color: white;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      width: 100%;
+      font-family: Sans-Serif;
+    }
+
+    .default-button {
+      padding: 8px 24px;
+      border: 3px double #789;
+      color: #fff;
+      border-radius: 4px;
+      background: #456;
+      font-size: large;
+      transition: 1s;
+    }
+
+    @keyframes anim {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 90%;
+      height: 90%;
+      border: 1px solid #345;
+      gap: 5px;
+      padding: 5px;
+      animation: anim 1s;
+    }
+
+    #main1 {
+      display: none;
+    }
+
+    .main-options {
+      padding: 4px;
+      margin: 10px 0px;
+    }
+
+    .main-block {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .option {
+      background: #456;
+      margin-bottom: 12px;
+      padding: 16px;
+      border: 2px solid #567;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .option:hover {
+      background: #345;
+      border-color: #678;
+      transform: translateX(5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .option:hover::before {
+      left: 100%;
+    }
+
+    .option.selected {
+      background: #234;
+      border-color: #789;
+      box-shadow: 0 0 15px rgba(120,137,153,0.3);
+    }
+
+    .option input[type="radio"] {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border: 3px solid #789;
+      border-radius: 50%;
+      background: #456;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .option input[type="radio"]:checked {
+      background: #567;
+      border-color: #89a;
+      box-shadow: 0 0 10px rgba(137,170,170,0.5);
+    }
+
+    .option input[type="radio"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #abc;
+      animation: radioPulse 0.4s ease;
+    }
+
+    .option input[type="radio"]:hover {
+      border-color: #89a;
+      transform: scale(1.1);
+    }
+
+    .option label {
+      width: 100%;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1.4;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    .option:hover label {
+      color: #abc;
+    }
+
+    .option.selected label {
+      color: #cde;
+      font-weight: 500;
+    }
+
+    @keyframes radioPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @keyframes anim2 {
+      from {
+        opacity: 0;
+        transform: scale(1.5);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-overlay {
+      width: 100%;
+      height: 100%;
+      position: fixed;
+      top: 0%;
+      left: 0%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      animation: anim2 1s;
+      z-index: 1000;
+    }
+
+    .modal {
+      width: 350px;
+      min-height: 200px;
+      background: #234;
+      border: 1px solid #345;
+      border-radius: 4px;
+      position: relative;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .modal-button {
+      width: 32px;
+      max-width: 32px;
+      height: 32px;
+      border-radius: 16px;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: 1px solid #345;
+      background: #456;
+      color: white;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .modal-title {
+      font-size: large;
+      padding: 4px 0;
+      margin-bottom: 10px;
+    }
+
+    .modal-content {
+      padding: 4px 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .back-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 8px 16px;
+      background: #456;
+      color: white;
+      border: 2px solid #789;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: medium;
+      transition: 0.3s;
+    }
+
+    .back-button:hover {
+      background: #345;
+    }
+  </style>
+</head>
+
+<body>
+  <a href="index.html" class="back-button">← Volver</a>
+  
+  <div class="main" id="main">
+    <h1>Seguridad Informática</h1>
+    <b>Cuestionario de preguntas sobre seguridad informática</b>
+    <button class="default-button" id="start">Iniciar</button>
+  </div>
+
+  <div class="main" id="main1">
+    <div class="main-block">
+      <h1 id="question-number">Pregunta 1</h1>
+      <b id="question-text">¿Qué es un firewall?</b>
+    </div>
+
+    <div class="main-block">
+      <div class="options" id="options-container">
+        <!-- Las opciones se generarán dinámicamente -->
+      </div>
+    </div>
+
+    <div class="main-block">
+      <button class="default-button" id="check-answer">Comprobar</button>
+      <button class="default-button" id="next-question" style="display: none;">Siguiente</button>
+    </div>
+  </div>
+
+  <div class="main" id="results-screen" style="display: none;">
+    <div class="main-block">
+      <h1>¡Cuestionario Completado!</h1>
+      <h2 id="final-score">Tu puntuación: 0/10</h2>
+      <p id="results-message"></p>
+    </div>
+    <div class="main-block">
+      <button class="default-button" id="restart-quiz">Reiniciar</button>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay">
+    <div id="modal" class="modal">
+      <h1 id="modal-title" class="modal-title"></h1>
+      <div id="modal-content" class="modal-content"></div>
+      <div class="modal-footer">
+        <button id="modal-next-button" class="modal-next-button" disabled>Siguiente</button>
+      </div>
+      <button id="modal-button" class="modal-button">x</button>
+    </div>
+  </div>
+
+  <script>
+    // Base de datos de preguntas de seguridad informática
+    const questions = [
+      {
+        question: "¿Qué es un firewall?",
+        options: ["Un antivirus", "Un sistema de seguridad que filtra tráfico de red", "Un disco duro", "Un navegador web"],
+        correct: 1,
+        explanation: "Un firewall es un sistema de seguridad que monitorea y controla el tráfico de red entrante y saliente, protegiendo la red de accesos no autorizados."
+      },
+      {
+        question: "¿Qué es el phishing?",
+        options: ["Un tipo de malware", "Un intento de suplantación de identidad para robar información", "Un firewall", "Un antivirus"],
+        correct: 1,
+        explanation: "El phishing es una técnica de suplantación de identidad que busca engañar a las víctimas para que revelen información confidencial como contraseñas o datos bancarios."
+      },
+      {
+        question: "¿Qué significa HTTPS?",
+        options: ["HyperText Transfer Protocol Secure", "High Tech Transfer Protocol", "HyperText Transmission Protocol Secure", "Home Transfer Protocol Secure"],
+        correct: 0,
+        explanation: "HTTPS significa HyperText Transfer Protocol Secure, es una versión segura del protocolo HTTP que cifra los datos transmitidos entre el navegador y el servidor."
+      },
+      {
+        question: "¿Qué es un malware?",
+        options: ["Un programa antivirus", "Un software malicioso diseñado para causar daño", "Un sistema operativo", "Un disco duro externo"],
+        correct: 1,
+        explanation: "El malware es cualquier software malicioso diseñado para infiltrarse o dañar un sistema informático sin el consentimiento del usuario."
+      },
+      {
+        question: "¿Qué es la autenticación de dos factores (2FA)?",
+        options: ["Una contraseña muy larga", "Un método de verificación que requiere dos formas de identificación", "Un tipo de antivirus", "Un navegador seguro"],
+        correct: 1,
+        explanation: "La autenticación de dos factores es un método de seguridad que requiere dos formas diferentes de identificación para verificar la identidad del usuario."
+      },
+      {
+        question: "¿Qué es un virus informático?",
+        options: ["Un problema de hardware", "Un programa que se replica y se propaga sin permiso", "Un error de software", "Un tipo de conexión a internet"],
+        correct: 1,
+        explanation: "Un virus informático es un programa malicioso que se replica a sí mismo y se propaga de un archivo a otro sin el consentimiento del usuario."
+      },
+      {
+        question: "¿Qué es la encriptación?",
+        options: ["Un tipo de virus", "El proceso de convertir información en código para protegerla", "Un navegador web", "Un disco duro"],
+        correct: 1,
+        explanation: "La encriptación es el proceso de convertir información en un código secreto para que solo personas autorizadas puedan leerla, protegiendo la confidencialidad de los datos."
+      },
+      {
+        question: "¿Qué es un ransomware?",
+        options: ["Un antivirus gratuito", "Un tipo de malware que secuestra archivos y pide rescate", "Un sistema operativo", "Una red social"],
+        correct: 1,
+        explanation: "El ransomware es un tipo de malware que cifra los archivos de la víctima y exige un pago (rescate) para liberarlos."
+      },
+      {
+        question: "¿Qué es un spyware?",
+        options: ["Un software de espionaje que recopila información sin consentimiento", "Un programa antivirus", "Un navegador seguro", "Un disco duro"],
+        correct: 0,
+        explanation: "El spyware es un software malicioso que recopila información sobre las actividades de una persona sin su conocimiento y la transmite a terceros."
+      },
+      {
+        question: "¿Qué es una contraseña fuerte?",
+        options: ["Una contraseña corta y fácil de recordar", "Una contraseña larga, compleja y difícil de adivinar", "El nombre de tu mascota", "Tu fecha de nacimiento"],
+        correct: 1,
+        explanation: "Una contraseña fuerte es larga (mínimo 12 caracteres), combina letras mayúsculas, minúsculas, números y símbolos, y no contiene información personal fácil de adivinar."
+      }
+    ];
+
+    // Variables del juego
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    // Elementos del DOM
+    const start = document.getElementById("start");
+    const main = document.getElementById("main");
+    const main_1 = document.getElementById("main1");
+    const resultsScreen = document.getElementById("results-screen");
+    const questionNumber = document.getElementById("question-number");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const checkAnswer = document.getElementById("check-answer");
+    const nextQuestion = document.getElementById("next-question");
+    const finalScore = document.getElementById("final-score");
+    const resultsMessage = document.getElementById("results-message");
+    const restartQuiz = document.getElementById("restart-quiz");
+    const modalOverlay = document.getElementById("modal-overlay");
+    const modalTitle = document.getElementById("modal-title");
+    const modalContent = document.getElementById("modal-content");
+    const modalButton = document.getElementById("modal-button");
+    const modalNextButton = document.getElementById("modal-next-button");
+
+    // Función para mostrar una pregunta
+    function showQuestion() {
+      const question = questions[currentQuestion];
+      questionNumber.textContent = `Pregunta ${currentQuestion + 1}`;
+      questionText.textContent = question.question;
+      
+      // Limpiar opciones anteriores
+      optionsContainer.innerHTML = '';
+      
+      // Crear nuevas opciones
+      question.options.forEach((option, index) => {
+        const optionDiv = document.createElement('div');
+        optionDiv.className = 'option';
+        optionDiv.innerHTML = `
+          <input type="radio" name="answer" id="option${index}" value="${index}">
+          <label for="option${index}">${option}</label>
+        `;
+        
+        // Agregar evento click a toda la opción
+        optionDiv.addEventListener('click', function() {
+          const radio = this.querySelector('input[type="radio"]');
+          radio.checked = true;
+          
+          // Remover clase selected de todas las opciones
+          document.querySelectorAll('.option').forEach(opt => {
+            opt.classList.remove('selected');
+          });
+          
+          // Agregar clase selected a la opción actual
+          this.classList.add('selected');
+        });
+        
+        optionsContainer.appendChild(optionDiv);
+      });
+      
+      // Resetear estado
+      answered = false;
+      checkAnswer.style.display = 'block';
+      nextQuestion.style.display = 'none';
+    }
+
+    // Función para comprobar respuesta
+    function checkAnswerFunction() {
+      if (answered) return;
+      
+      const selectedOption = document.querySelector('input[name="answer"]:checked');
+      
+      if (!selectedOption) {
+        modalTitle.innerText = "Atención";
+        modalContent.innerText = "Por favor, selecciona una respuesta.";
+        modalNextButton.disabled = true;
+        modalOverlay.style.display = "flex";
+        return;
+      }
+      
+      const selectedValue = parseInt(selectedOption.value);
+      const question = questions[currentQuestion];
+      
+      if (selectedValue === question.correct) {
+        score++;
+        modalTitle.innerText = "¡Correcto!";
+        modalContent.innerText = "¡Muy bien! Has respondido correctamente.";
+      } else {
+        modalTitle.innerText = "Incorrecto";
+        modalContent.innerText = `Respuesta incorrecta. ${question.explanation}`;
+      }
+      
+      // Habilitar botón siguiente si hay más preguntas
+      if (currentQuestion < questions.length - 1) {
+        modalNextButton.disabled = false;
+        modalNextButton.textContent = "Siguiente";
+      } else {
+        modalNextButton.disabled = false;
+        modalNextButton.textContent = "Ver resultados";
+      }
+      
+      modalOverlay.style.display = "flex";
+      answered = true;
+      checkAnswer.style.display = 'none';
+      
+      if (currentQuestion < questions.length - 1) {
+        nextQuestion.style.display = 'block';
+      } else {
+        setTimeout(showResults, 2000);
+      }
+    }
+
+    // Función para mostrar resultados
+    function showResults() {
+      main_1.style.display = "none";
+      resultsScreen.style.display = "flex";
+      finalScore.textContent = `Tu puntuación: ${score}/10`;
+      
+      let message = "";
+      if (score === 10) {
+        message = "¡Perfecto! Tienes un conocimiento excelente de seguridad informática.";
+      } else if (score >= 7) {
+        message = "¡Muy bien! Tienes buenos conocimientos de seguridad informática.";
+      } else if (score >= 5) {
+        message = "Bien hecho. Puedes mejorar tus conocimientos de seguridad informática.";
+      } else {
+        message = "Necesitas estudiar más sobre seguridad informática. ¡Sigue intentando!";
+      }
+      
+      resultsMessage.textContent = message;
+    }
+
+    // Función para reiniciar el cuestionario
+    function restartQuizFunction() {
+      currentQuestion = 0;
+      score = 0;
+      answered = false;
+      
+      resultsScreen.style.display = "none";
+      main.style.display = "flex";
+    }
+
+    // Event listeners
+    start.onclick = () => {
+      main.style.display = "none";
+      main_1.style.display = "flex";
+      showQuestion();
+    };
+
+    checkAnswer.onclick = checkAnswerFunction;
+
+    nextQuestion.onclick = () => {
+      currentQuestion++;
+      showQuestion();
+    };
+
+    restartQuiz.onclick = restartQuizFunction;
+
+    modalButton.onclick = () => {
+      modalOverlay.style.display = "none";
+    };
+
+    modalNextButton.onclick = () => {
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+        modalOverlay.style.display = "none";
+      } else {
+        showResults();
+      }
+    };
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cuestionarios Interactivos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body,
+    html {
+      background: #123;
+      color: white;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      width: 100%;
+      font-family: Sans-Serif;
+      min-height: 100vh;
+    }
+
+    @keyframes anim {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 90%;
+      max-width: 1200px;
+      gap: 40px;
+      padding: 20px;
+      animation: anim 1s;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      background: linear-gradient(45deg, #456, #789);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header p {
+      font-size: 1.2em;
+      color: #abc;
+    }
+
+    .cards-container {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .card {
+      background: #234;
+      border: 2px solid #345;
+      border-radius: 12px;
+      padding: 30px;
+      width: 300px;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: #567;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      font-size: 4em;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.8em;
+      margin-bottom: 15px;
+      color: #789;
+    }
+
+    .card p {
+      font-size: 1em;
+      color: #abc;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .card-button {
+      padding: 12px 30px;
+      background: #456;
+      color: white;
+      border: 2px solid #789;
+      border-radius: 6px;
+      font-size: 1.1em;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card-button:hover {
+      background: #567;
+      border-color: #89a;
+      transform: scale(1.05);
+    }
+
+    .card.informatica {
+      background: linear-gradient(135deg, #234, #345);
+    }
+
+    .card.redes {
+      background: linear-gradient(135deg, #234, #456);
+    }
+
+    .card.seguridad {
+      background: linear-gradient(135deg, #234, #567);
+    }
+
+    .card.espanol {
+      background: linear-gradient(135deg, #234, #678);
+    }
+
+    .card.gramatica {
+      background: linear-gradient(135deg, #234, #789);
+    }
+
+    .card.matematicas {
+      background: linear-gradient(135deg, #234, #89a);
+    }
+
+    .card.algebra {
+      background: linear-gradient(135deg, #234, #9ab);
+    }
+
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #789;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 768px) {
+      .cards-container {
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .card {
+        width: 90%;
+        max-width: 350px;
+        height: auto;
+        min-height: 350px;
+      }
+
+      .header h1 {
+        font-size: 2em;
+      }
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Cuestionarios Interactivos</h1>
+      <p>Selecciona un tema para poner a prueba tus conocimientos</p>
+    </div>
+
+    <div class="cards-container">
+      <div class="card informatica pulse">
+        <div class="card-icon">💻</div>
+        <h2>Informática Básica</h2>
+        <p>Pon a prueba tus conocimientos fundamentales sobre conceptos básicos de informática, hardware, software y más.</p>
+        <a href="cuestionario_informatica.html" class="card-button">Comenzar Cuestionario</a>
+      </div>
+
+      <div class="card redes pulse">
+        <div class="card-icon">🌐</div>
+        <h2>Redes Informáticas</h2>
+        <p>Evalúa tus conocimientos sobre redes, protocolos, dispositivos de red y conceptos de conectividad.</p>
+        <a href="cuestionario_redes.html" class="card-button">Comenzar Cuestionario</a>
+      </div>
+
+      <div class="card seguridad pulse">
+        <div class="card-icon">🔒</div>
+        <h2>Seguridad Informática</h2>
+        <p>Pon a prueba tus conocimientos sobre seguridad digital, malware, phishing y mejores prácticas de protección.</p>
+        <a href="cuestionario_seguridad.html" class="card-button">Comenzar Cuestionario</a>
+      </div>
+    </div>
+
+    <div class="header" style="margin-top: 40px;">
+      <h2 style="color: #789; font-size: 2em; margin-bottom: 10px;">Cuestionarios de Español</h2>
+      <p style="color: #abc; font-size: 1.1em;">Evalúa tus conocimientos del idioma español</p>
+    </div>
+
+    <div class="cards-container">
+      <div class="card espanol pulse">
+        <div class="card-icon">📝</div>
+        <h2>Ortografía</h2>
+        <p>Pon a prueba tus conocimientos sobre reglas ortográficas, tildes, uso de b/v, g/j, y otras normas gramaticales.</p>
+        <a href="cuestionario_ortografia.html" class="card-button">Comenzar Cuestionario</a>
+      </div>
+
+      <div class="card gramatica pulse">
+        <div class="card-icon">📚</div>
+        <h2>Gramática</h2>
+        <p>Evalúa tus conocimientos sobre partes de la oración: sustantivos, verbos, adjetivos, artículos y más.</p>
+        <a href="cuestionario_gramatica.html" class="card-button">Comenzar Cuestionario</a>
+      </div>
+    </div>
+
+    <div class="header" style="margin-top: 40px;">
+      <h2 style="color: #789; font-size: 2em; margin-bottom: 10px;">Cuestionarios de Matemáticas</h2>
+      <p style="color: #abc; font-size: 1.1em;">Explora conceptos matemáticos con visualizaciones interactivas</p>
+    </div>
+
+    <div class="cards-container">
+      <div class="card matematicas pulse">
+        <div class="card-icon">📐</div>
+        <h2>Geometría</h2>
+        <p>Aprende sobre figuras geométricas, ángulos, áreas y perímetros con visualizaciones interactivas en canvas.</p>
+        <a href="cuestionario_geometria.html" class="card-button">Comenzar Cuestionario</a>
+      </div>
+
+      <div class="card algebra pulse">
+        <div class="card-icon">🔢</div>
+        <h2>Álgebra</h2>
+        <p>Resuelve ecuaciones, simplifica expresiones algebraicas y domina las variables y operaciones matemáticas.</p>
+        <a href="cuestionario_algebra.html" class="card-button">Comenzar Cuestionario</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2024 Cuestionarios Interactivos | Aprende mientras juegas</p>
+    </div>
+  </div>
+
+  <script>
+    // Agregar efectos interactivos a las cards
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.card');
+      
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.classList.remove('pulse');
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          this.classList.add('pulse');
+        });
+      });
+
+      // Efecto de sonido simulado con feedback visual
+      const buttons = document.querySelectorAll('.card-button');
+      buttons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          // Crear efecto de onda
+          const ripple = document.createElement('span');
+          ripple.style.position = 'absolute';
+          ripple.style.borderRadius = '50%';
+          ripple.style.background = 'rgba(255,255,255,0.5)';
+          ripple.style.width = '100px';
+          ripple.style.height = '100px';
+          ripple.style.animation = 'ripple 0.6s ease-out';
+          ripple.style.pointerEvents = 'none';
+          
+          const rect = this.getBoundingClientRect();
+          ripple.style.left = (e.clientX - rect.left - 50) + 'px';
+          ripple.style.top = (e.clientY - rect.top - 50) + 'px';
+          
+          this.style.position = 'relative';
+          this.style.overflow = 'hidden';
+          this.appendChild(ripple);
+          
+          setTimeout(() => {
+            ripple.remove();
+          }, 600);
+        });
+      });
+    });
+
+    // Agregar animación de onda
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes ripple {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+
+</html>

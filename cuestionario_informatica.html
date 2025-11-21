@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cuestionario</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body,
+    html {
+      background: #123;
+      color: white;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      width: 100%;
+      font-family: Sans-Serif;
+    }
+
+    .default-button {
+      padding: 8px 24px;
+      border: 3px double #789;
+      color: #fff;
+      border-radius: 4px;
+      background: #456;
+      font-size: large;
+      transition: 1s;
+    }
+
+    @keyframes anim {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 90%;
+      height: 90%;
+      border: 1px solid #345;
+      gap: 5px;
+      padding: 5px;
+      animation: anim 1s;
+    }
+
+    #main1 {
+      display: none;
+    }
+
+    .main-options {
+      padding: 4px;
+      margin: 10px 0px;
+    }
+
+    .main-block {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .option {
+      background: #456;
+      margin-bottom: 12px;
+      padding: 16px;
+      border: 2px solid #567;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .option:hover {
+      background: #345;
+      border-color: #678;
+      transform: translateX(5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .option:hover::before {
+      left: 100%;
+    }
+
+    .option.selected {
+      background: #234;
+      border-color: #789;
+      box-shadow: 0 0 15px rgba(120,137,153,0.3);
+    }
+
+    .option input[type="radio"] {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border: 3px solid #789;
+      border-radius: 50%;
+      background: #456;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .option input[type="radio"]:checked {
+      background: #567;
+      border-color: #89a;
+      box-shadow: 0 0 10px rgba(137,170,170,0.5);
+    }
+
+    .option input[type="radio"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #abc;
+      animation: radioPulse 0.4s ease;
+    }
+
+    .option input[type="radio"]:hover {
+      border-color: #89a;
+      transform: scale(1.1);
+    }
+
+    .option label {
+      width: 100%;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1.4;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    .option:hover label {
+      color: #abc;
+    }
+
+    .option.selected label {
+      color: #cde;
+      font-weight: 500;
+    }
+
+    @keyframes radioPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @keyframes anim2 {
+      from {
+        opacity: 0;
+        transform: scale(1.5);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-overlay {
+      width: 100%;
+      height: 100%;
+      position: fixed;
+      top: 0%;
+      left: 0%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      animation: anim2 1s;
+    }
+
+    .modal {
+      width: 350px;
+      min-height: 200px;
+      background: #234;
+      border: 1px solid #345;
+      border-radius: 4px;
+      position: relative;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .modal-button {
+      width: 32px;
+      max-width: 32px;
+      height: 32px;
+      border-radius: 16px;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: 1px solid #345;
+      background: #456;
+      color: white;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .modal-title {
+      font-size: large;
+      padding: 4px 0;
+      margin-bottom: 10px;
+    }
+
+    .modal-content {
+      padding: 4px 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .modal-next-button {
+      padding: 8px 20px;
+      background: #567;
+      color: white;
+      border: 2px solid #789;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: medium;
+      transition: all 0.3s ease;
+    }
+
+    .modal-next-button:hover:not(:disabled) {
+      background: #678;
+      border-color: #89a;
+      transform: scale(1.05);
+    }
+
+    .modal-next-button:disabled {
+      background: #345;
+      border-color: #456;
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #f0f;
+      position: absolute;
+      animation: confetti-fall 3s linear;
+      z-index: 9999;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    .back-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 8px 16px;
+      background: #456;
+      color: white;
+      border: 2px solid #789;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: medium;
+      transition: 0.3s;
+    }
+
+    .back-button:hover {
+      background: #345;
+    }
+  </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-button">← Volver</a>
+    
+    <div class="main" id="main">
+      <h1>Informática Básica</h1>
+    <b>Cuestionario de preguntas</b>
+    <button class="default-button" id="start">Iniciar</button>
+  </div>
+
+  <div class="main" id="main1">
+    <div class="main-block">
+      <h1 id="question-number">Pregunta 1</h1>
+      <b id="question-text">¿Qué es Internet?</b>
+    </div>
+
+    <div class="main-block">
+      <div class="options" id="options-container">
+        <!-- Las opciones se generarán dinámicamente -->
+      </div>
+    </div>
+
+    <div class="main-block">
+      <button class="default-button" id="check-answer">Comprobar</button>
+      <button class="default-button" id="next-question" style="display: none;">Siguiente</button>
+    </div>
+  </div>
+
+  <div class="main" id="results-screen" style="display: none;">
+    <div class="main-block">
+      <h1>¡Cuestionario Completado!</h1>
+      <h2 id="final-score">Tu puntuación: 0/10</h2>
+      <p id="results-message"></p>
+    </div>
+    <div class="main-block">
+      <button class="default-button" id="restart-quiz">Reiniciar</button>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay">
+    <div id="modal" class="modal">
+      <h1 id="modal-title" class="modal-title"></h1>
+      <div id="modal-content" class="modal-content"></div>
+      <div class="modal-footer">
+        <button id="modal-next-button" class="modal-next-button" disabled>Siguiente</button>
+      </div>
+      <button id="modal-button" class="modal-button">x</button>
+    </div>
+  </div>
+
+  <div id="confetti-container" class="confetti-container"></div>
+
+  <script>
+    // Base de datos de preguntas
+    const questions = [
+      {
+        question: "¿Qué es Internet?",
+        options: ["Un antivirus", "Un grupo de computadoras conectadas", "Un protocolo", "Una red social"],
+        correct: 1,
+        explanation: "Internet es una red global de computadoras conectadas que permite la comunicación y el intercambio de información."
+      },
+      {
+        question: "¿Qué es el hardware?",
+        options: ["Programas y aplicaciones", "Componentes físicos de una computadora", "Sistema operativo", "Archivos de documentos"],
+        correct: 1,
+        explanation: "El hardware son todos los componentes físicos de una computadora como el procesador, memoria, disco duro, etc."
+      },
+      {
+        question: "¿Qué significa CPU?",
+        options: ["Central Processing Unit", "Computer Personal Unit", "Central Program Unit", "Computer Process User"],
+        correct: 0,
+        explanation: "CPU significa Central Processing Unit (Unidad Central de Procesamiento), es el cerebro de la computadora."
+      },
+      {
+        question: "¿Qué es el software?",
+        options: ["Componentes físicos", "Programas y aplicaciones", "Cables y conexiones", "Memoria RAM"],
+        correct: 1,
+        explanation: "El software son todos los programas y aplicaciones que permiten que la computadora realice tareas específicas."
+      },
+      {
+        question: "¿Qué es la RAM?",
+        options: ["Almacenamiento permanente", "Memoria temporal volátil", "Disco duro", "Tarjeta gráfica"],
+        correct: 1,
+        explanation: "La RAM es memoria temporal volátil que almacena datos mientras la computadora está encendida."
+      },
+      {
+        question: "¿Qué es un archivo?",
+        options: ["Un programa", "Una carpeta", "Una unidad de información con nombre", "Un virus"],
+        correct: 2,
+        explanation: "Un archivo es una unidad de información almacenada con un nombre específico en un dispositivo de almacenamiento."
+      },
+      {
+        question: "¿Qué significa URL?",
+        options: ["Universal Resource Locator", "Uniform Resource Link", "Universal Reference Link", "Uniform Resource Locator"],
+        correct: 3,
+        explanation: "URL significa Uniform Resource Locator, es la dirección de un recurso en internet."
+      },
+      {
+        question: "¿Qué es un navegador web?",
+        options: ["Un antivirus", "Un programa para acceder a páginas web", "Un editor de texto", "Un sistema operativo"],
+        correct: 1,
+        explanation: "Un navegador web es un programa que permite acceder y visualizar páginas de internet."
+      },
+      {
+        question: "¿Qué es el correo electrónico?",
+        options: ["Un programa de dibujo", "Un sistema de envío de mensajes digitales", "Un juego online", "Un procesador de textos"],
+        correct: 1,
+        explanation: "El correo electrónico es un sistema que permite enviar y recibir mensajes digitales a través de internet."
+      },
+      {
+        question: "¿Qué es una contraseña?",
+        options: ["Un nombre de usuario", "Una clave secreta para proteger información", "Un programa", "Un tipo de virus"],
+        correct: 1,
+        explanation: "Una contraseña es una clave secreta que se utiliza para verificar la identidad y proteger el acceso a información."
+      }
+    ];
+
+    // Variables del juego
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    // Elementos del DOM
+    const start = document.getElementById("start");
+    const main = document.getElementById("main");
+    const main_1 = document.getElementById("main1");
+    const resultsScreen = document.getElementById("results-screen");
+    const questionNumber = document.getElementById("question-number");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const checkAnswer = document.getElementById("check-answer");
+    const nextQuestion = document.getElementById("next-question");
+    const finalScore = document.getElementById("final-score");
+    const resultsMessage = document.getElementById("results-message");
+    const restartQuiz = document.getElementById("restart-quiz");
+    const modalOverlay = document.getElementById("modal-overlay");
+    const modalTitle = document.getElementById("modal-title");
+    const modalContent = document.getElementById("modal-content");
+    const modalButton = document.getElementById("modal-button");
+    const modalNextButton = document.getElementById("modal-next-button");
+    const confettiContainer = document.getElementById("confetti-container");
+
+    // Función para mostrar una pregunta
+    function showQuestion() {
+      const question = questions[currentQuestion];
+      questionNumber.textContent = `Pregunta ${currentQuestion + 1}`;
+      questionText.textContent = question.question;
+      
+      // Limpiar opciones anteriores
+      optionsContainer.innerHTML = '';
+      
+      // Crear nuevas opciones
+      question.options.forEach((option, index) => {
+        const optionDiv = document.createElement('div');
+        optionDiv.className = 'option';
+        optionDiv.innerHTML = `
+          <input type="radio" name="answer" id="option${index}" value="${index}">
+          <label for="option${index}">${option}</label>
+        `;
+        
+        // Agregar evento click a toda la opción
+        optionDiv.addEventListener('click', function() {
+          const radio = this.querySelector('input[type="radio"]');
+          radio.checked = true;
+          
+          // Remover clase selected de todas las opciones
+          document.querySelectorAll('.option').forEach(opt => {
+            opt.classList.remove('selected');
+          });
+          
+          // Agregar clase selected a la opción actual
+          this.classList.add('selected');
+        });
+        
+        optionsContainer.appendChild(optionDiv);
+      });
+      
+      // Resetear estado
+      answered = false;
+      checkAnswer.style.display = 'block';
+      nextQuestion.style.display = 'none';
+    }
+
+    // Función para crear confeti
+    function createConfetti() {
+      const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b', '#eb4d4b', '#6ab04c', '#c44569', '#f8b500', '#ff6348'];
+      
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.width = Math.random() * 10 + 5 + 'px';
+          confetti.style.height = Math.random() * 10 + 5 + 'px';
+          confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+          confetti.style.animationDelay = Math.random() * 0.5 + 's';
+          
+          confettiContainer.appendChild(confetti);
+          
+          setTimeout(() => {
+            confetti.remove();
+          }, 4000);
+        }, i * 30);
+      }
+    }
+
+    // Función para comprobar respuesta
+    function checkAnswerFunction() {
+      if (answered) return;
+      
+      const selectedOption = document.querySelector('input[name="answer"]:checked');
+      
+      if (!selectedOption) {
+        modalTitle.innerText = "Atención";
+        modalContent.innerText = "Por favor, selecciona una respuesta.";
+        modalNextButton.disabled = true;
+        modalOverlay.style.display = "flex";
+        return;
+      }
+      
+      const selectedValue = parseInt(selectedOption.value);
+      const question = questions[currentQuestion];
+      const isCorrect = selectedValue === question.correct;
+      
+      if (isCorrect) {
+        score++;
+      }
+      
+      // Si es la última pregunta y respondió correctamente, omitir modal y mostrar confeti
+      if (currentQuestion === questions.length - 1 && isCorrect) {
+        if (score === questions.length) {
+          // Respuesta perfecta: crear confeti y mostrar resultados directamente
+          createConfetti();
+          setTimeout(showResults, 1000);
+        } else {
+          // Última correcta pero no perfecta: mostrar resultados directamente
+          setTimeout(showResults, 1000);
+        }
+        answered = true;
+        checkAnswer.style.display = 'none';
+        return;
+      }
+      
+      // Mostrar modal para respuestas incorrectas o preguntas intermedias
+      if (isCorrect) {
+        modalTitle.innerText = "¡Correcto!";
+        modalContent.innerText = "¡Muy bien! Has respondido correctamente.";
+      } else {
+        modalTitle.innerText = "Incorrecto";
+        modalContent.innerText = `Respuesta incorrecta. ${question.explanation}`;
+      }
+      
+      // Habilitar botón siguiente si hay más preguntas
+      if (currentQuestion < questions.length - 1) {
+        modalNextButton.disabled = false;
+        modalNextButton.textContent = "Siguiente";
+      } else {
+        modalNextButton.disabled = false;
+        modalNextButton.textContent = "Ver resultados";
+      }
+      
+      modalOverlay.style.display = "flex";
+      answered = true;
+      checkAnswer.style.display = 'none';
+      
+      if (currentQuestion < questions.length - 1) {
+        nextQuestion.style.display = 'block';
+      } else {
+        setTimeout(showResults, 2000);
+      }
+    }
+
+    // Función para mostrar resultados
+    function showResults() {
+      main_1.style.display = "none";
+      resultsScreen.style.display = "flex";
+      finalScore.textContent = `Tu puntuación: ${score}/10`;
+      
+      let message = "";
+      if (score === 10) {
+        message = "¡PERFECTO! ¡Has respondido todas las preguntas correctamente! 🎉";
+      } else if (score >= 7) {
+        message = "¡Muy bien! Tienes buenos conocimientos de informática básica.";
+      } else if (score >= 5) {
+        message = "Bien hecho. Puedes mejorar tus conocimientos de informática básica.";
+      } else {
+        message = "Necesitas estudiar más sobre informática básica. ¡Sigue intentando!";
+      }
+      
+      resultsMessage.textContent = message;
+    }
+
+    // Función para reiniciar el cuestionario
+    function restartQuizFunction() {
+      currentQuestion = 0;
+      score = 0;
+      answered = false;
+      
+      resultsScreen.style.display = "none";
+      main.style.display = "flex";
+    }
+
+    // Event listeners
+    start.onclick = () => {
+      main.style.display = "none";
+      main_1.style.display = "flex";
+      showQuestion();
+    };
+
+    checkAnswer.onclick = checkAnswerFunction;
+
+    nextQuestion.onclick = () => {
+      currentQuestion++;
+      showQuestion();
+    };
+
+    restartQuiz.onclick = restartQuizFunction;
+
+    modalButton.onclick = () => {
+      modalOverlay.style.display = "none";
+    };
+
+    modalNextButton.onclick = () => {
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+        modalOverlay.style.display = "none";
+      } else {
+        showResults();
+      }
+    };
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cuestionario de Geometría</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body,
+    html {
+      background: #123;
+      color: white;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      width: 100%;
+      font-family: Sans-Serif;
+    }
+
+    .default-button {
+      padding: 8px 24px;
+      border: 3px double #789;
+      color: #fff;
+      border-radius: 4px;
+      background: #456;
+      font-size: large;
+      transition: 1s;
+    }
+
+    @keyframes anim {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 90%;
+      height: 90%;
+      border: 1px solid #345;
+      gap: 5px;
+      padding: 5px;
+      animation: anim 1s;
+    }
+
+    #main1 {
+      display: none;
+    }
+
+    .main-options {
+      padding: 4px;
+      margin: 10px 0px;
+    }
+
+    .main-block {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .option {
+      background: #456;
+      margin-bottom: 12px;
+      padding: 16px;
+      border: 2px solid #567;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .option:hover {
+      background: #345;
+      border-color: #678;
+      transform: translateX(5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .option:hover::before {
+      left: 100%;
+    }
+
+    .option.selected {
+      background: #234;
+      border-color: #789;
+      box-shadow: 0 0 15px rgba(120,137,153,0.3);
+    }
+
+    .option input[type="radio"] {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border: 3px solid #789;
+      border-radius: 50%;
+      background: #456;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .option input[type="radio"]:checked {
+      background: #567;
+      border-color: #89a;
+      box-shadow: 0 0 10px rgba(137,170,170,0.5);
+    }
+
+    .option input[type="radio"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #abc;
+      animation: radioPulse 0.4s ease;
+    }
+
+    .option input[type="radio"]:hover {
+      border-color: #89a;
+      transform: scale(1.1);
+    }
+
+    .option label {
+      width: 100%;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1.4;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    .option:hover label {
+      color: #abc;
+    }
+
+    .option.selected label {
+      color: #cde;
+      font-weight: 500;
+    }
+
+    @keyframes radioPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @keyframes anim2 {
+      from {
+        opacity: 0;
+        transform: scale(1.5);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-overlay {
+      width: 100%;
+      height: 100%;
+      position: fixed;
+      top: 0%;
+      left: 0%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      animation: anim2 1s;
+      z-index: 1000;
+    }
+
+    .modal {
+      width: 350px;
+      min-height: 200px;
+      background: #234;
+      border: 1px solid #345;
+      border-radius: 4px;
+      position: relative;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .modal-button {
+      width: 32px;
+      max-width: 32px;
+      height: 32px;
+      border-radius: 16px;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: 1px solid #345;
+      background: #456;
+      color: white;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .modal-title {
+      font-size: large;
+      padding: 4px 0;
+      margin-bottom: 10px;
+    }
+
+    .modal-content {
+      padding: 4px 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .modal-next-button {
+      padding: 8px 20px;
+      background: #567;
+      color: white;
+      border: 2px solid #789;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: medium;
+      transition: all 0.3s ease;
+    }
+
+    .modal-next-button:hover:not(:disabled) {
+      background: #678;
+      border-color: #89a;
+      transform: scale(1.05);
+    }
+
+    .modal-next-button:disabled {
+      background: #345;
+      border-color: #456;
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .back-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 8px 16px;
+      background: #456;
+      color: white;
+      border: 2px solid #789;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: medium;
+      transition: 0.3s;
+    }
+
+    .back-button:hover {
+      background: #345;
+    }
+
+    .canvas-container {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    canvas {
+      border: 2px solid #567;
+      border-radius: 8px;
+      background: #234;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .question-with-canvas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <a href="index.html" class="back-button">← Volver</a>
+  
+  <div class="main" id="main">
+    <h1>Geometría Matemática</h1>
+    <b>Cuestionario de geometría con visualizaciones interactivas</b>
+    <button class="default-button" id="start">Iniciar</button>
+  </div>
+
+  <div class="main" id="main1">
+    <div class="main-block">
+      <h1 id="question-number">Pregunta 1</h1>
+      <div class="question-with-canvas">
+        <b id="question-text">¿Cuántos lados tiene un triángulo?</b>
+        <div class="canvas-container" id="canvas-container" style="display: none;">
+          <canvas id="geometry-canvas" width="300" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-block">
+      <div class="options" id="options-container">
+        <!-- Las opciones se generarán dinámicamente -->
+      </div>
+    </div>
+
+    <div class="main-block">
+      <button class="default-button" id="check-answer">Comprobar</button>
+      <button class="default-button" id="next-question" style="display: none;">Siguiente</button>
+    </div>
+  </div>
+
+  <div class="main" id="results-screen" style="display: none;">
+    <div class="main-block">
+      <h1>¡Cuestionario Completado!</h1>
+      <h2 id="final-score">Tu puntuación: 0/10</h2>
+      <p id="results-message"></p>
+    </div>
+    <div class="main-block">
+      <button class="default-button" id="restart-quiz">Reiniciar</button>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay">
+    <div id="modal" class="modal">
+      <h1 id="modal-title" class="modal-title"></h1>
+      <div id="modal-content" class="modal-content"></div>
+      <div class="modal-footer">
+        <button id="modal-next-button" class="modal-next-button" disabled>Siguiente</button>
+      </div>
+      <button id="modal-button" class="modal-button">x</button>
+    </div>
+  </div>
+
+  <script>
+    // Base de datos de preguntas de geometría
+    const questions = [
+      {
+        question: "¿Cuántos lados tiene un triángulo?",
+        options: ["2 lados", "3 lados", "4 lados", "5 lados"],
+        correct: 1,
+        explanation: "Un triángulo siempre tiene 3 lados y 3 ángulos. Es el polígono más simple.",
+        hasCanvas: true,
+        drawFunction: "drawTriangle"
+      },
+      {
+        question: "¿Cuánto suman los ángulos internos de un triángulo?",
+        options: ["90°", "120°", "180°", "360°"],
+        correct: 2,
+        explanation: "La suma de los ángulos internos de cualquier triángulo siempre es 180°, sin importar el tipo de triángulo.",
+        hasCanvas: true,
+        drawFunction: "drawTriangleAngles"
+      },
+      {
+        question: "¿Cuántos lados tiene un cuadrado?",
+        options: ["3 lados", "4 lados", "5 lados", "6 lados"],
+        correct: 1,
+        explanation: "Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90° cada uno.",
+        hasCanvas: true,
+        drawFunction: "drawSquare"
+      },
+      {
+        question: "¿Qué fórmula calcula el área de un círculo?",
+        options: ["2πr", "πr²", "πd", "2πd"],
+        correct: 1,
+        explanation: "El área de un círculo se calcula con la fórmula A = πr², donde r es el radio.",
+        hasCanvas: true,
+        drawFunction: "drawCircle"
+      },
+      {
+        question: "¿Cuántos grados tiene un ángulo recto?",
+        options: ["45°", "60°", "90°", "180°"],
+        correct: 2,
+        explanation: "Un ángulo recto mide exactamente 90°. Es la base de las figuras geométricas como el cuadrado y el rectángulo.",
+        hasCanvas: true,
+        drawFunction: "drawRightAngle"
+      },
+      {
+        question: "¿Cuántas caras tiene un cubo?",
+        options: ["4 caras", "6 caras", "8 caras", "12 caras"],
+        correct: 1,
+        explanation: "Un cubo tiene 6 caras cuadradas, 12 aristas y 8 vértices.",
+        hasCanvas: false
+      },
+      {
+        question: "¿Qué tipo de triángulo tiene todos sus lados iguales?",
+        options: ["Isósceles", "Escaleno", "Equilátero", "Rectángulo"],
+        correct: 2,
+        explanation: "Un triángulo equilátero tiene los 3 lados iguales y los 3 ángulos iguales de 60° cada uno.",
+        hasCanvas: true,
+        drawFunction: "drawEquilateralTriangle"
+      },
+      {
+        question: "¿Cuál es el perímetro de un cuadrado de lado 5 cm?",
+        options: ["10 cm", "15 cm", "20 cm", "25 cm"],
+        correct: 2,
+        explanation: "El perímetro de un cuadrado es 4 × lado. Con lado de 5 cm: 4 × 5 = 20 cm.",
+        hasCanvas: false
+      },
+      {
+        question: "¿Cuántos lados tiene un pentágono?",
+        options: ["4 lados", "5 lados", "6 lados", "8 lados"],
+        correct: 1,
+        explanation: "Un pentágono tiene 5 lados y 5 ángulos. 'Penta' significa cinco en griego.",
+        hasCanvas: true,
+        drawFunction: "drawPentagon"
+      },
+      {
+        question: "¿Cuál es la fórmula del área de un rectángulo?",
+        options: ["lado × lado", "base × altura", "πr²", "4 × lado"],
+        correct: 1,
+        explanation: "El área de un rectángulo se calcula multiplicando la base por la altura: A = b × h.",
+        hasCanvas: false
+      }
+    ];
+
+    // Variables del juego
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    // Elementos del DOM
+    const start = document.getElementById("start");
+    const main = document.getElementById("main");
+    const main_1 = document.getElementById("main1");
+    const resultsScreen = document.getElementById("results-screen");
+    const questionNumber = document.getElementById("question-number");
+    const questionText = document.getElementById("question-text");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("geometry-canvas");
+    const ctx = canvas.getContext("2d");
+    const optionsContainer = document.getElementById("options-container");
+    const checkAnswer = document.getElementById("check-answer");
+    const nextQuestion = document.getElementById("next-question");
+    const finalScore = document.getElementById("final-score");
+    const resultsMessage = document.getElementById("results-message");
+    const restartQuiz = document.getElementById("restart-quiz");
+    const modalOverlay = document.getElementById("modal-overlay");
+    const modalTitle = document.getElementById("modal-title");
+    const modalContent = document.getElementById("modal-content");
+    const modalButton = document.getElementById("modal-button");
+    const modalNextButton = document.getElementById("modal-next-button");
+
+    // Funciones de dibujo para canvas
+    function drawTriangle() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#4ecdc4';
+      ctx.fillStyle = 'rgba(78, 205, 196, 0.3)';
+      ctx.lineWidth = 3;
+      
+      ctx.beginPath();
+      ctx.moveTo(150, 50);
+      ctx.lineTo(100, 150);
+      ctx.lineTo(200, 150);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      // Etiquetas
+      ctx.fillStyle = '#fff';
+      ctx.font = '14px Arial';
+      ctx.fillText('Triángulo', 130, 180);
+    }
+
+    function drawTriangleAngles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#45b7d1';
+      ctx.fillStyle = 'rgba(69, 183, 209, 0.3)';
+      ctx.lineWidth = 3;
+      
+      ctx.beginPath();
+      ctx.moveTo(150, 50);
+      ctx.lineTo(100, 150);
+      ctx.lineTo(200, 150);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      // Marcar ángulos
+      ctx.fillStyle = '#f9ca24';
+      ctx.font = '12px Arial';
+      ctx.fillText('α', 145, 65);
+      ctx.fillText('β', 105, 145);
+      ctx.fillText('γ', 195, 145);
+      
+      ctx.fillStyle = '#fff';
+      ctx.fillText('α + β + γ = 180°', 100, 190);
+    }
+
+    function drawSquare() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#f0932b';
+      ctx.fillStyle = 'rgba(240, 147, 43, 0.3)';
+      ctx.lineWidth = 3;
+      
+      ctx.fillRect(75, 50, 150, 150);
+      ctx.strokeRect(75, 50, 150, 150);
+      
+      ctx.fillStyle = '#fff';
+      ctx.font = '14px Arial';
+      ctx.fillText('Cuadrado', 130, 230);
+    }
+
+    function drawCircle() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#eb4d4b';
+      ctx.fillStyle = 'rgba(235, 77, 75, 0.3)';
+      ctx.lineWidth = 3;
+      
+      ctx.beginPath();
+      ctx.arc(150, 100, 60, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.stroke();
+      
+      // Radio
+      ctx.beginPath();
+      ctx.moveTo(150, 100);
+      ctx.lineTo(210, 100);
+      ctx.strokeStyle = '#fff';
+      ctx.stroke();
+      
+      ctx.fillStyle = '#fff';
+      ctx.font = '12px Arial';
+      ctx.fillText('r', 175, 95);
+      ctx.fillText('Área = πr²', 110, 190);
+    }
+
+    function drawRightAngle() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#6ab04c';
+      ctx.lineWidth = 3;
+      
+      ctx.beginPath();
+      ctx.moveTo(50, 150);
+      ctx.lineTo(150, 150);
+      ctx.lineTo(150, 50);
+      ctx.stroke();
+      
+      // Marcar ángulo recto
+      ctx.strokeStyle = '#f8b500';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(130, 130, 20, 20);
+      
+      ctx.fillStyle = '#fff';
+      ctx.font = '14px Arial';
+      ctx.fillText('90°', 155, 145);
+      ctx.fillText('Ángulo Recto', 90, 190);
+    }
+
+    function drawEquilateralTriangle() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#c44569';
+      ctx.fillStyle = 'rgba(196, 69, 105, 0.3)';
+      ctx.lineWidth = 3;
+      
+      ctx.beginPath();
+      ctx.moveTo(150, 40);
+      ctx.lineTo(90, 145);
+      ctx.lineTo(210, 145);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      ctx.fillStyle = '#fff';
+      ctx.font = '12px Arial';
+      ctx.fillText('60°', 145, 55);
+      ctx.fillText('60°', 85, 140);
+      ctx.fillText('60°', 205, 140);
+      ctx.fillText('Triángulo Equilátero', 100, 190);
+    }
+
+    function drawPentagon() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#ff6348';
+      ctx.fillStyle = 'rgba(255, 99, 72, 0.3)';
+      ctx.lineWidth = 3;
+      
+      const centerX = 150;
+      const centerY = 100;
+      const radius = 60;
+      
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const angle = (i * 2 * Math.PI / 5) - Math.PI / 2;
+        const x = centerX + radius * Math.cos(angle);
+        const y = centerY + radius * Math.sin(angle);
+        if (i === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      ctx.fillStyle = '#fff';
+      ctx.font = '14px Arial';
+      ctx.fillText('Pentágono (5 lados)', 100, 190);
+    }
+
+    // Función para mostrar una pregunta
+    function showQuestion() {
+      const question = questions[currentQuestion];
+      questionNumber.textContent = `Pregunta ${currentQuestion + 1}`;
+      questionText.textContent = question.question;
+      
+      // Mostrar u ocultar canvas según la pregunta
+      if (question.hasCanvas) {
+        canvasContainer.style.display = 'block';
+        // Ejecutar la función de dibujo correspondiente
+        if (window[question.drawFunction]) {
+          window[question.drawFunction]();
+        }
+      } else {
+        canvasContainer.style.display = 'none';
+      }
+      
+      // Limpiar opciones anteriores
+      optionsContainer.innerHTML = '';
+      
+      // Crear nuevas opciones
+      question.options.forEach((option, index) => {
+        const optionDiv = document.createElement('div');
+        optionDiv.className = 'option';
+        optionDiv.innerHTML = `
+          <input type="radio" name="answer" id="option${index}" value="${index}">
+          <label for="option${index}">${option}</label>
+        `;
+        
+        // Agregar evento click a toda la opción
+        optionDiv.addEventListener('click', function() {
+          const radio = this.querySelector('input[type="radio"]');
+          radio.checked = true;
+          
+          // Remover clase selected de todas las opciones
+          document.querySelectorAll('.option').forEach(opt => {
+            opt.classList.remove('selected');
+          });
+          
+          // Agregar clase selected a la opción actual
+          this.classList.add('selected');
+        });
+        
+        optionsContainer.appendChild(optionDiv);
+      });
+      
+      // Resetear estado
+      answered = false;
+      checkAnswer.style.display = 'block';
+      nextQuestion.style.display = 'none';
+    }
+
+    // Función para comprobar respuesta
+    function checkAnswerFunction() {
+      if (answered) return;
+      
+      const selectedOption = document.querySelector('input[name="answer"]:checked');
+      
+      if (!selectedOption) {
+        modalTitle.innerText = "Atención";
+        modalContent.innerText = "Por favor, selecciona una respuesta.";
+        modalNextButton.disabled = true;
+        modalOverlay.style.display = "flex";
+        return;
+      }
+      
+      const selectedValue = parseInt(selectedOption.value);
+      const question = questions[currentQuestion];
+      
+      if (selectedValue === question.correct) {
+        score++;
+        modalTitle.innerText = "¡Correcto!";
+        modalContent.innerText = "¡Muy bien! Has respondido correctamente.";
+      } else {
+        modalTitle.innerText = "Incorrecto";
+        modalContent.innerText = `Respuesta incorrecta. ${question.explanation}`;
+      }
+      
+      // Habilitar botón siguiente si hay más preguntas
+      if (currentQuestion < questions.length - 1) {
+        modalNextButton.disabled = false;
+        modalNextButton.textContent = "Siguiente";
+      } else {
+        modalNextButton.disabled = false;
+        modalNextButton.textContent = "Ver resultados";
+      }
+      
+      modalOverlay.style.display = "flex";
+      answered = true;
+      checkAnswer.style.display = 'none';
+      
+      if (currentQuestion < questions.length - 1) {
+        nextQuestion.style.display = 'block';
+      } else {
+        setTimeout(showResults, 2000);
+      }
+    }
+
+    // Función para mostrar resultados
+    function showResults() {
+      main_1.style.display = "none";
+      resultsScreen.style.display = "flex";
+      finalScore.textContent = `Tu puntuación: ${score}/10`;
+      
+      let message = "";
+      if (score === 10) {
+        message = "¡Excelente! Tienes un dominio perfecto de la geometría.";
+      } else if (score >= 7) {
+        message = "¡Muy bien! Tienes buenos conocimientos geométricos.";
+      } else if (score >= 5) {
+        message = "Bien hecho. Puedes mejorar tus conocimientos de geometría.";
+      } else {
+        message = "Necesitas practicar más los conceptos geométricos. ¡Sigue intentando!";
+      }
+      
+      resultsMessage.textContent = message;
+    }
+
+    // Función para reiniciar el cuestionario
+    function restartQuizFunction() {
+      currentQuestion = 0;
+      score = 0;
+      answered = false;
+      
+      resultsScreen.style.display = "none";
+      main.style.display = "flex";
+    }
+
+    // Event listeners
+    start.onclick = () => {
+      main.style.display = "none";
+      main_1.style.display = "flex";
+      showQuestion();
+    };
+
+    checkAnswer.onclick = checkAnswerFunction;
+
+    nextQuestion.onclick = () => {
+      currentQuestion++;
+      showQuestion();
+    };
+
+    restartQuiz.onclick = restartQuizFunction;
+
+    modalButton.onclick = () => {
+      modalOverlay.style.display = "none";
+    };
+
+    modalNextButton.onclick = () => {
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+        modalOverlay.style.display = "none";
+      } else {
+        showResults();
+      }
+    };
+  </script>
+</body>
+
+</html>
